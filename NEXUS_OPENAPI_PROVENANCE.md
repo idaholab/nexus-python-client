@@ -5,8 +5,10 @@
 - Distribution: `deeplynx-nexus-client`
 - V1 import package: `deeplynx_nexus_client`
 - V2 import package: `deeplynx_nexus_v2_client`
-- Version: `2026.9.30a1`
-- Generated at: `2026-09-30T18:25:11Z`
+- Version: `0.8.0.0rc1` (Nexus `0.8.0`, client revision 0, release candidate)
+- Generated at: `2026-09-30T18:25:11Z`. The same generated code was first distributed as the
+  interim version `2026.9.30a1`, which sorts higher than `0.8.0.0rc1`; a pip environment that
+  has that interim version installed must uninstall it before installing this release.
 - Generator: `openapi-python-client 0.28.4`
 
 ## Inputs

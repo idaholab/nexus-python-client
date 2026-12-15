@@ -1,9 +1,38 @@
-[tool.poetry]
+[project]
 name = "deeplynx-nexus-client"
-version = "2026.9.30a1"
-description = "A client library for accessing DeepLynx Nexus API"
-authors = []
+version = "0.8.0.0rc1"
+description = "Generated Python client for the DeepLynx Nexus API (Nexus API v1 and v2)"
 readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+    { name = "Joshua J. Cogliati", email = "joshua.cogliati@inl.gov" },
+    { name = "Jack M. Cavaluzzi", email = "jack.cavaluzzi@inl.gov" },
+]
+keywords = ["deeplynx", "nexus", "openapi", "api-client"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
+dependencies = [
+    "httpx>=0.23.0,<0.29.0",
+    "attrs>=22.2.0",
+    "python-dateutil>=2.8.0,<3.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/idaholab/nexus-python-client"
+Repository = "https://github.com/idaholab/nexus-python-client"
+"Issue Tracker" = "https://github.com/idaholab/nexus-python-client/issues"
+
+[tool.poetry]
 packages = [
     { include = "deeplynx_nexus_client" },
     { include = "deeplynx_nexus_v2_client" },
@@ -13,14 +42,8 @@ include = [
     "deeplynx_nexus_v2_client/py.typed",
 ]
 
-[tool.poetry.dependencies]
-python = "^3.10"
-httpx = ">=0.23.0,<0.29.0"
-attrs = ">=22.2.0"
-python-dateutil = "^2.8.0"
-
 [build-system]
-requires = ["poetry-core>=2.0.0,<3.0.0"]
+requires = ["poetry-core>=2.5.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
 
 [tool.ruff]
