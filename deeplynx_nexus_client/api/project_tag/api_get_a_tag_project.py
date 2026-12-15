@@ -1,0 +1,198 @@
+# Copyright 2026, Battelle Energy Alliance, LLC, ALL RIGHTS RESERVED.
+
+from http import HTTPStatus
+from typing import Any, cast
+from urllib.parse import quote
+
+import httpx
+
+from ... import errors
+from ...client import AuthenticatedClient, Client
+from ...models.tag_response_dto import TagResponseDto
+from ...types import UNSET, Response
+
+
+def _get_kwargs(
+    project_id: int,
+    tag_id: int,
+    *,
+    hide_archived: bool = True,
+) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
+
+    params["hideArchived"] = hide_archived
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
+    _kwargs: dict[str, Any] = {
+        "method": "get",
+        "url": "/projects/{project_id}/tags/{tag_id}".format(
+            project_id=quote(str(project_id), safe=""),
+            tag_id=quote(str(tag_id), safe=""),
+        ),
+        "params": params,
+    }
+
+    return _kwargs
+
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | TagResponseDto | None:
+    if response.status_code == 200:
+        response_200 = TagResponseDto.from_dict(response.json())
+
+        return response_200
+
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 500:
+        response_500 = cast(Any, None)
+        return response_500
+
+    if client.raise_on_unexpected_status:
+        raise errors.UnexpectedStatus(response.status_code, response.content)
+    else:
+        return None
+
+
+def _build_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[Any | TagResponseDto]:
+    return Response(
+        status_code=HTTPStatus(response.status_code),
+        content=response.content,
+        headers=response.headers,
+        parsed=_parse_response(client=client, response=response),
+    )
+
+
+def sync_detailed(
+    project_id: int,
+    tag_id: int,
+    *,
+    client: AuthenticatedClient | Client,
+    hide_archived: bool = True,
+) -> Response[Any | TagResponseDto]:
+    """
+    Args:
+        project_id (int):
+        tag_id (int):
+        hide_archived (bool):  Default: True.
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Any | TagResponseDto]
+    """
+
+    kwargs = _get_kwargs(
+        project_id=project_id,
+        tag_id=tag_id,
+        hide_archived=hide_archived,
+    )
+
+    response = client.get_httpx_client().request(
+        **kwargs,
+    )
+
+    return _build_response(client=client, response=response)
+
+
+def sync(
+    project_id: int,
+    tag_id: int,
+    *,
+    client: AuthenticatedClient | Client,
+    hide_archived: bool = True,
+) -> Any | TagResponseDto | None:
+    """
+    Args:
+        project_id (int):
+        tag_id (int):
+        hide_archived (bool):  Default: True.
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Any | TagResponseDto
+    """
+
+    return sync_detailed(
+        project_id=project_id,
+        tag_id=tag_id,
+        client=client,
+        hide_archived=hide_archived,
+    ).parsed
+
+
+async def asyncio_detailed(
+    project_id: int,
+    tag_id: int,
+    *,
+    client: AuthenticatedClient | Client,
+    hide_archived: bool = True,
+) -> Response[Any | TagResponseDto]:
+    """
+    Args:
+        project_id (int):
+        tag_id (int):
+        hide_archived (bool):  Default: True.
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Any | TagResponseDto]
+    """
+
+    kwargs = _get_kwargs(
+        project_id=project_id,
+        tag_id=tag_id,
+        hide_archived=hide_archived,
+    )
+
+    response = await client.get_async_httpx_client().request(**kwargs)
+
+    return _build_response(client=client, response=response)
+
+
+async def asyncio(
+    project_id: int,
+    tag_id: int,
+    *,
+    client: AuthenticatedClient | Client,
+    hide_archived: bool = True,
+) -> Any | TagResponseDto | None:
+    """
+    Args:
+        project_id (int):
+        tag_id (int):
+        hide_archived (bool):  Default: True.
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Any | TagResponseDto
+    """
+
+    return (
+        await asyncio_detailed(
+            project_id=project_id,
+            tag_id=tag_id,
+            client=client,
+            hide_archived=hide_archived,
+        )
+    ).parsed
