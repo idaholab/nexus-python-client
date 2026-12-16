@@ -6,12 +6,21 @@ from the Nexus OpenAPI documents with `openapi-python-client`. Generated API and
 should not be hand-edited here: if the client shape is wrong, fix the Nexus API/OpenAPI contract
 or the generator configuration, then regenerate. The one exception is a small set of documented
 runtime compatibility patches, listed in
-[NEXUS_OPENAPI_PROVENANCE.md](NEXUS_OPENAPI_PROVENANCE.md), which will be removed once Nexus
-publishes corrected OpenAPI response schemas.
+[NEXUS_OPENAPI_PROVENANCE.md](https://github.com/idaholab/nexus-python-client/blob/main/NEXUS_OPENAPI_PROVENANCE.md),
+which will be removed once Nexus publishes corrected OpenAPI response schemas.
 
 ## Install
 
-Publication on PyPI is pending. Until then, install directly from GitHub:
+Install from PyPI:
+
+```bash
+python -m pip install deeplynx-nexus-client
+```
+
+The current release is a release candidate. If your installer does not select pre-releases,
+add `--pre` (`python -m pip install --pre deeplynx-nexus-client`).
+
+To install the development version directly from GitHub:
 
 ```bash
 python -m pip install "git+https://github.com/idaholab/nexus-python-client.git"
@@ -127,15 +136,25 @@ python examples/quickstart.py
 Created example resources are cleaned up by default. Set `NEXUS_EXAMPLE_CLEANUP=false`
 to leave them in place for inspection.
 
+## Versions
+
+The version number mirrors the DeepLynx Nexus release the client was generated from. In
+`0.8.0.0rc1`, `0.8.0` is the Nexus release, the fourth number is the revision of this client for
+that release, and `rc1` marks a release candidate. A new revision for the same Nexus release
+(for example a fix to the compatibility patches) increases the fourth number; a new Nexus release
+starts again at its own version, for example `0.9.0.0`.
+
 ## Release Provenance
 
-This release is `deeplynx-nexus-client==2026.9.30a1`.
+This release is `deeplynx-nexus-client==0.8.0.0rc1`, generated from Nexus `0.8.0`.
 
-See [NEXUS_OPENAPI_PROVENANCE.md](NEXUS_OPENAPI_PROVENANCE.md) for the Nexus tag and commit,
-OpenAPI document hashes, validation mode, and the compatibility patches used to generate this
-interim client.
+See [NEXUS_OPENAPI_PROVENANCE.md](https://github.com/idaholab/nexus-python-client/blob/main/NEXUS_OPENAPI_PROVENANCE.md)
+for the Nexus tag and commit, OpenAPI document hashes, validation mode, and the compatibility
+patches used to generate this interim client.
 
 ## License
 
-Released under the MIT License; see [LICENSE](LICENSE) and [NOTICE.txt](NOTICE.txt). Every
+Released under the MIT License; see
+[LICENSE](https://github.com/idaholab/nexus-python-client/blob/main/LICENSE) and
+[NOTICE.txt](https://github.com/idaholab/nexus-python-client/blob/main/NOTICE.txt). Every
 Python source file carries the Battelle Energy Alliance, LLC copyright header.
