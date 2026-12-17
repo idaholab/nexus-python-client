@@ -1,6 +1,6 @@
 [project]
 name = "deeplynx-nexus-client"
-version = "0.8.0.0rc1"
+version = "0.8.0.0"
 description = "Generated Python client for the DeepLynx Nexus API (Nexus API v1 and v2)"
 readme = "README.md"
 requires-python = ">=3.10"

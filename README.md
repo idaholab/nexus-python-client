@@ -17,9 +17,6 @@ Install from PyPI:
 python -m pip install deeplynx-nexus-client
 ```
 
-The current release is a release candidate. If your installer does not select pre-releases,
-add `--pre` (`python -m pip install --pre deeplynx-nexus-client`).
-
 To install the development version directly from GitHub:
 
 ```bash
@@ -139,14 +136,15 @@ to leave them in place for inspection.
 ## Versions
 
 The version number mirrors the DeepLynx Nexus release the client was generated from. In
-`0.8.0.0rc1`, `0.8.0` is the Nexus release, the fourth number is the revision of this client for
-that release, and `rc1` marks a release candidate. A new revision for the same Nexus release
-(for example a fix to the compatibility patches) increases the fourth number; a new Nexus release
-starts again at its own version, for example `0.9.0.0`.
+`0.8.0.0`, `0.8.0` is the Nexus release and the fourth number is the revision of this client for
+that release. A new revision for the same Nexus release (for example a fix to the compatibility
+patches) increases the fourth number; a new Nexus release starts again at its own version, for
+example `0.9.0.0`. A suffix such as `rc1` marks a release candidate, which installers skip unless
+asked for pre-releases (`pip install --pre`) or given an exact version.
 
 ## Release Provenance
 
-This release is `deeplynx-nexus-client==0.8.0.0rc1`, generated from Nexus `0.8.0`.
+This release is `deeplynx-nexus-client==0.8.0.0`, generated from Nexus `0.8.0`.
 
 See [NEXUS_OPENAPI_PROVENANCE.md](https://github.com/idaholab/nexus-python-client/blob/main/NEXUS_OPENAPI_PROVENANCE.md)
 for the Nexus tag and commit, OpenAPI document hashes, validation mode, and the compatibility
