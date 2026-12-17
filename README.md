@@ -144,7 +144,10 @@ asked for pre-releases (`pip install --pre`) or given an exact version.
 
 ## Release Provenance
 
-This release is `deeplynx-nexus-client==0.8.0.0`, generated from Nexus `0.8.0`.
+This release is `deeplynx-nexus-client==0.8.0.1`, generated from Nexus `0.8.0`. It has the same
+generated code as `0.8.0.0`; the only change is that two requirements are wider: `httpx` now
+allows 0.29 (`httpx>=0.23.0,<0.30.0`) and `python-dateutil` has no upper limit
+(`python-dateutil>=2.8.0`).
 
 See [NEXUS_OPENAPI_PROVENANCE.md](https://github.com/idaholab/nexus-python-client/blob/main/NEXUS_OPENAPI_PROVENANCE.md)
 for the Nexus tag and commit, OpenAPI document hashes, validation mode, and the compatibility

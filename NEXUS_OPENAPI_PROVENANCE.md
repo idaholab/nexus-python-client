@@ -5,8 +5,11 @@
 - Distribution: `deeplynx-nexus-client`
 - V1 import package: `deeplynx_nexus_client`
 - V2 import package: `deeplynx_nexus_v2_client`
-- Version: `0.8.0.0` (Nexus `0.8.0`, client revision 0). The generated code is the same as in the
-  release candidate `0.8.0.0rc1`.
+- Version: `0.8.0.1` (Nexus `0.8.0`, client revision 1). The generated code is the same as in
+  `0.8.0.0` and the release candidate `0.8.0.0rc1`. The only changes from `0.8.0.0` are two
+  requirements in `pyproject.toml`, both defaults of the openapi-python-client 0.28.4 template:
+  `httpx` widened from `>=0.23.0,<0.29.0` to `>=0.23.0,<0.30.0` (so the package installs next to
+  `httpx` 0.29), and `python-dateutil` from `>=2.8.0,<3.0.0` to `>=2.8.0` (3.0.0 and 4.0.0 exist).
 - Generated at: `2026-09-30T18:25:11Z`. The same generated code was first distributed as the
   interim version `2026.9.30a1`, which sorts higher than `0.8.0.0`; a pip environment that
   has that interim version installed must uninstall it before installing this release.
